@@ -47,7 +47,7 @@ el("addProduct").onclick=async()=>{try{const d=await api("/api/admin/products",{
 el("addStore").onclick=async()=>{try{const d=await api("/api/admin/stores",{method:"POST",body:JSON.stringify({name:el("s_name").value,website:el("s_web").value})});el("s_msg").textContent="تم حفظ المتجر رقم "+d.id;await loadLists()}catch(e){el("s_msg").textContent=e.message}};
 el("addOffer").onclick=async()=>{try{const d=await api("/api/admin/offers",{method:"POST",body:JSON.stringify({product_id:Number(el("o_product").value),store_id:Number(el("o_store").value),price:Number(el("o_price").value),product_url:el("o_url").value})});el("o_msg").textContent="تم حفظ العرض رقم "+d.id;await loadLists()}catch(e){el("o_msg").textContent=e.message}};
 
-// Bulk CSV import. Expected headers: name_ar,name_en,model,category_id,brand_id,image_url,description,store_name,store_website,price,product_url
+// Bulk CSV import. Expected headers: name_ar,name_en,model,category_name_ar,brand_name,image_url,description,store_name,store_website,price,product_url
 function parseCSV(text){
  const rows=[];let row=[],cell="",quoted=false;
  for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];
@@ -78,7 +78,7 @@ el("csvFile").onchange=async()=>{
 el("importCsv").onclick=async()=>{
  if(!csvRows.length){el("csvMsg").textContent="اختار ملف CSV صحيح أولًا.";return}
  if(csvRows.length>100){el("csvMsg").textContent="الحد الأقصى 100 صف في الملف الواحد.";return}
- const required=["name_ar","category_id","store_name","price","product_url"];
+ const required=["name_ar","category_name_ar","store_name","price","product_url"];
  const missing=required.filter(k=>!Object.prototype.hasOwnProperty.call(csvRows[0],k));
  if(missing.length){el("csvMsg").textContent="أعمدة ناقصة: "+missing.join(", ");return}
  el("importCsv").disabled=true;el("csvMsg").textContent="جاري فحص واستيراد البيانات...";
