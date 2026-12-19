@@ -27,6 +27,12 @@
 <section class="panel"><h2 style="font-size:18px;margin:0">إضافة متجر</h2><label>اسم المتجر *</label><input id="s_name"><label>الموقع الرسمي</label><input id="s_web" type="url" placeholder="https://..."><button id="addStore">حفظ المتجر</button><div class="msg" id="s_msg"></div></section>
 <section class="panel"><h2 style="font-size:18px;margin:0">إضافة عرض سعر موثوق</h2><p class="muted">أدخل السعر المنشور فعليًا ورابط صفحة المنتج في المتجر.</p>
 <label>المنتج</label><select id="o_product"></select><label>المتجر</label><select id="o_store"></select><label>السعر بالريال السعودي</label><input id="o_price" type="number" min="0.01" step="0.01"><label>رابط المنتج المباشر (HTTPS)</label><input id="o_url" type="url" placeholder="https://..."><button id="addOffer">حفظ العرض</button><div class="msg" id="o_msg"></div></section>
+<section class="panel"><h2 style="font-size:18px;margin:0">استيراد المنتجات والأسعار بالجملة</h2>
+<p class="muted">ارفع ملف CSV واحد. كل صف يمثل منتجًا ومتجرًا وعرض سعر. الحد الأقصى 100 صف في الدفعة. لو المنتج موجود بالفعل، لن نكرر المنتج؛ وسيتم تحديث عرض المتجر نفسه.</p>
+<button class="secondary" id="csvTemplate">تنزيل قالب CSV</button>
+<label for="csvFile">اختيار ملف CSV من الآيفون</label><input id="csvFile" type="file" accept=".csv,text/csv">
+<div class="muted" id="csvInfo">القالب يحتوي أعمدة المنتج والقسم والمتجر والسعر والرابط.</div>
+<button id="importCsv">استيراد الملف</button><div class="msg" id="csvMsg"></div></section>
 </section></main>
 <script>
 const API="https://qarnly-api-v2.8ngrh2dw6b.workers.dev";
@@ -40,5 +46,49 @@ el("logout").onclick=()=>{sessionStorage.removeItem("qarnly_admin_token");adminT
 el("addProduct").onclick=async()=>{try{const d=await api("/api/admin/products",{method:"POST",body:JSON.stringify({name_ar:el("p_ar").value,name_en:el("p_en").value,model:el("p_model").value,category_id:Number(el("p_cat").value),brand_id:el("p_brand").value?Number(el("p_brand").value):null,image_url:el("p_img").value,description:el("p_desc").value})});el("p_msg").textContent="تم حفظ المنتج رقم "+d.id;await loadLists()}catch(e){el("p_msg").textContent=e.message}};
 el("addStore").onclick=async()=>{try{const d=await api("/api/admin/stores",{method:"POST",body:JSON.stringify({name:el("s_name").value,website:el("s_web").value})});el("s_msg").textContent="تم حفظ المتجر رقم "+d.id;await loadLists()}catch(e){el("s_msg").textContent=e.message}};
 el("addOffer").onclick=async()=>{try{const d=await api("/api/admin/offers",{method:"POST",body:JSON.stringify({product_id:Number(el("o_product").value),store_id:Number(el("o_store").value),price:Number(el("o_price").value),product_url:el("o_url").value})});el("o_msg").textContent="تم حفظ العرض رقم "+d.id;await loadLists()}catch(e){el("o_msg").textContent=e.message}};
+
+// Bulk CSV import. Expected headers: name_ar,name_en,model,category_id,brand_id,image_url,description,store_name,store_website,price,product_url
+function parseCSV(text){
+ const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];
+  if(quoted){if(ch==='"'&&next==='"'){cell+='"';i++}else if(ch==='"')quoted=false;else cell+=ch}
+  else if(ch==='"')quoted=true;
+  else if(ch===','){row.push(cell);cell=""}
+  else if(ch==='\n'){row.push(cell);if(row.some(v=>v.trim()!==""))rows.push(row);row=[];cell=""}
+  else if(ch!=='\r')cell+=ch;
+ }
+ row.push(cell);if(row.some(v=>v.trim()!==""))rows.push(row);
+ if(quoted)throw new Error("علامات التنصيص في الملف غير مكتملة");
+ if(!rows.length)return [];
+ const headers=rows.shift().map(v=>v.trim().replace(/^\uFEFF/,""));
+ return rows.map(values=>{const obj={};headers.forEach((h,i)=>obj[h]=(values[i]||"").trim());return obj});
+}
+let csvRows=[];
+el("csvTemplate").onclick=()=>{
+ const sample="name_ar,name_en,model,category_id,brand_id,image_url,description,store_name,store_website,price,product_url\nآيفون 17 برو ماكس,iPhone 17 Pro Max,iPhone 17 Pro Max,1,1,https://example.com/image.jpg,وصف المنتج,اسم المتجر,https://store.example,5000,https://store.example/product";
+ const blob=new Blob(["\\uFEFF"+sample],{type:"text/csv;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="qarnly-import-template.csv";a.click();URL.revokeObjectURL(a.href);
+};
+el("csvFile").onchange=async()=>{
+ csvRows=[];el("csvMsg").textContent="";
+ const file=el("csvFile").files[0];if(!file)return;
+ try{csvRows=parseCSV(await file.text());el("csvInfo").textContent="تم قراءة "+csvRows.length+" صف. تأكد من أرقام الأقسام والماركات قبل الاستيراد.";if(csvRows.length>100)el("csvMsg").textContent="الملف أكبر من 100 صف. قسّمه إلى ملفات أصغر."}
+ catch(e){el("csvMsg").textContent=e.message}
+};
+el("importCsv").onclick=async()=>{
+ if(!csvRows.length){el("csvMsg").textContent="اختار ملف CSV صحيح أولًا.";return}
+ if(csvRows.length>100){el("csvMsg").textContent="الحد الأقصى 100 صف في الملف الواحد.";return}
+ const required=["name_ar","category_id","store_name","price","product_url"];
+ const missing=required.filter(k=>!Object.prototype.hasOwnProperty.call(csvRows[0],k));
+ if(missing.length){el("csvMsg").textContent="أعمدة ناقصة: "+missing.join(", ");return}
+ el("importCsv").disabled=true;el("csvMsg").textContent="جاري فحص واستيراد البيانات...";
+ try{
+  const result=await api("/api/admin/import",{method:"POST",body:JSON.stringify({rows:csvRows})});
+  await loadLists();
+  el("csvMsg").textContent="تمت العملية. منتجات جديدة: "+result.products_added+"، متاجر جديدة: "+result.stores_added+"، عروض جديدة: "+result.offers_added+"، عروض تم تحديثها: "+result.offers_updated+"، أخطاء: "+result.errors.length+(result.errors.length?" — "+result.errors.slice(0,5).map(x=>"صف "+x.row+": "+x.error).join(" | "):"");
+ }catch(e){el("csvMsg").textContent="تعذر الاستيراد: "+e.message}
+ finally{el("importCsv").disabled=false}
+};
+
 const saved=sessionStorage.getItem("qarnly_admin_token");if(saved){adminToken=saved;loadLists().then(()=>{el("login").classList.add("hidden");el("dashboard").classList.remove("hidden")}).catch(()=>{sessionStorage.removeItem("qarnly_admin_token");adminToken=""})}
 </script></body></html>
