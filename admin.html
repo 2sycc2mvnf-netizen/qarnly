@@ -79,7 +79,7 @@ el("csvFile").onchange=async()=>{
 el("importCsv").onclick=async()=>{
  if(!csvRows.length){el("csvMsg").textContent="اختار ملف CSV صحيح أولًا.";return}
  if(csvRows.length>100){el("csvMsg").textContent="الحد الأقصى 100 صف في الملف الواحد.";return}
- const required=["name_ar","category_name_ar","store_name","price","product_url"];
+ const required=["name_ar","category_name_ar"];
  const missing=required.filter(k=>!Object.prototype.hasOwnProperty.call(csvRows[0],k));
  if(missing.length){el("csvMsg").textContent="أعمدة ناقصة: "+missing.join(", ");return}
  el("importCsv").disabled=true;el("csvMsg").textContent="جاري فحص واستيراد البيانات...";
