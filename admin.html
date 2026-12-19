@@ -14,7 +14,7 @@
 <button id="loginBtn">دخول آمن</button><div id="loginMsg" class="msg"></div>
 </section>
 <section id="dashboard" class="hidden">
-<div class="panel"><div class="grid"><div class="stat"><b id="pc">—</b><span class="muted">منتج</span></div><div class="stat"><b id="sc">—</b><span class="muted">متجر</span></div><div class="stat"><b id="oc">—</b><span class="muted">عرض سعر</span></div></div><button class="secondary" id="logout">تسجيل خروج</button></div>
+<div class="panel"><div class="grid"><div class="stat"><b id="pc">—</b><span class="muted">منتج</span></div><div class="stat"><b id="sc">—</b><span class="muted">متجر</span></div><div class="stat"><b id="oc">—</b><span class="muted">عرض سعر</span></div></div><button class="secondary" id="logout">تسجيل خروج</button></div><div class="panel"><h2 style="font-size:18px;margin:0">تنظيف بيانات البداية</h2><p class="muted">يحذف منتج آيفون التجريبي الأول فقط، ويحذف متجر Amazon التجريبي إذا لم يكن مرتبطًا بأي عرض.</p><button id="cleanupTest" style="background:#9b2c2c">حذف المنتج التجريبي الأول</button><div class="msg" id="cleanupMsg"></div></div>
 <section class="panel"><h2 style="font-size:18px;margin:0">إضافة منتج</h2>
 <label>اسم المنتج بالعربي *</label><input id="p_ar" placeholder="مثال: هاتف ...">
 <label>اسم المنتج بالإنجليزي</label><input id="p_en">
@@ -42,6 +42,7 @@ async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:{
 async function loadLists(){const [cats,brands,products,stores,summary]=await Promise.all([fetch(API+"/api/categories").then(r=>r.json()),fetch(API+"/api/brands").then(r=>r.json()),fetch(API+"/api/products?limit=50&sort=newest").then(r=>r.json()),fetch(API+"/api/stores").then(r=>r.json()),api("/api/admin/summary")]);el("p_cat").innerHTML=(cats.results||[]).map(x=>'<option value="'+x.id+'">'+x.name_ar+'</option>').join("");el("p_brand").innerHTML='<option value="">بدون تحديد</option>'+(brands.results||[]).map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join("");el("o_product").innerHTML=(products.results||[]).map(x=>'<option value="'+x.id+'">'+x.name_ar+'</option>').join("");el("o_store").innerHTML=(stores.results||[]).map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join("");el("pc").textContent=summary.products;el("sc").textContent=summary.stores;el("oc").textContent=summary.offers}
 async function login(){adminToken=el("token").value.trim();try{await loadLists();sessionStorage.setItem("qarnly_admin_token",adminToken);el("login").classList.add("hidden");el("dashboard").classList.remove("hidden")}catch(e){el("loginMsg").textContent=e.message;adminToken=""}}
 el("loginBtn").onclick=login;
+el("cleanupTest").onclick=async()=>{if(!confirm("تأكيد حذف منتج آيفون التجريبي الأول فقط؟"))return;el("cleanupMsg").textContent="جاري الحذف...";try{const d=await api("/api/admin/cleanup-initial-test",{method:"POST",body:"{}"});el("cleanupMsg").textContent=d.product_removed?"تم حذف المنتج التجريبي.":"لم يتم الحذف.";await loadLists()}catch(e){el("cleanupMsg").textContent=e.message}};
 el("logout").onclick=()=>{sessionStorage.removeItem("qarnly_admin_token");adminToken="";el("dashboard").classList.add("hidden");el("login").classList.remove("hidden");el("token").value=""};
 el("addProduct").onclick=async()=>{try{const d=await api("/api/admin/products",{method:"POST",body:JSON.stringify({name_ar:el("p_ar").value,name_en:el("p_en").value,model:el("p_model").value,category_id:Number(el("p_cat").value),brand_id:el("p_brand").value?Number(el("p_brand").value):null,image_url:el("p_img").value,description:el("p_desc").value})});el("p_msg").textContent="تم حفظ المنتج رقم "+d.id;await loadLists()}catch(e){el("p_msg").textContent=e.message}};
 el("addStore").onclick=async()=>{try{const d=await api("/api/admin/stores",{method:"POST",body:JSON.stringify({name:el("s_name").value,website:el("s_web").value})});el("s_msg").textContent="تم حفظ المتجر رقم "+d.id;await loadLists()}catch(e){el("s_msg").textContent=e.message}};
@@ -65,7 +66,7 @@ function parseCSV(text){
 }
 let csvRows=[];
 el("csvTemplate").onclick=()=>{
- const sample="name_ar,name_en,model,category_id,brand_id,image_url,description,store_name,store_website,price,product_url";
+ const sample="name_ar,name_en,model,category_name_ar,brand_name,image_url,description,store_name,store_website,price,product_url";
  const blob=new Blob(["\uFEFF"+sample],{type:"text/csv;charset=utf-8"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="qarnly-import-template.csv";a.click();URL.revokeObjectURL(a.href);
 };
