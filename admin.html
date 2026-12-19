@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><title>إدارة قارنلي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#142536;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:760px;margin:auto;padding:20px 15px}header{background:#102a43;color:white;padding:22px;border-radius:0 0 20px 20px}h1{margin:0;font-size:23px}.muted{color:#6a7c8e;font-size:13px}.panel{background:white;border:1px solid #e0e7ef;border-radius:15px;padding:16px;margin:15px 0}label{display:block;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #d8e1ea;border-radius:10px;background:white;font:inherit;font-size:14px}button{border:0;border-radius:10px;padding:12px 16px;background:#102a43;color:white;font:inherit;font-weight:700;margin-top:12px;cursor:pointer}.secondary{background:#e8eef5;color:#17324d}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f2f6fa;border-radius:10px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.hidden{display:none}.msg{font-size:13px;margin-top:10px;color:#176b50}.danger{color:#a33}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="wrap"><h1>قارنلي · لوحة صاحب المشروع</h1><div style="color:#c9d9e8;margin-top:6px;font-size:13px">إدارة المنتجات والمتاجر والعروض</div></div></header>
+<main class="wrap">
+<section class="panel" id="login">
+<h2 style="font-size:18px;margin:0">دخول المالك</h2><p class="muted">أدخل مفتاح الإدارة الذي ستنشئه في Cloudflare. لا تشاركه مع أي شخص.</p>
+<label for="token">مفتاح الإدارة</label><input id="token" type="password" autocomplete="current-password" placeholder="مفتاح الإدارة">
+<button id="loginBtn">دخول آمن</button><div id="loginMsg" class="msg"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="grid"><div class="stat"><b id="pc">—</b><span class="muted">منتج</span></div><div class="stat"><b id="sc">—</b><span class="muted">متجر</span></div><div class="stat"><b id="oc">—</b><span class="muted">عرض سعر</span></div></div><button class="secondary" id="logout">تسجيل خروج</button></div>
+<section class="panel"><h2 style="font-size:18px;margin:0">إضافة منتج</h2>
+<label>اسم المنتج بالعربي *</label><input id="p_ar" placeholder="مثال: هاتف ...">
+<label>اسم المنتج بالإنجليزي</label><input id="p_en">
+<label>الموديل</label><input id="p_model">
+<label>القسم *</label><select id="p_cat"></select>
+<label>الماركة</label><select id="p_brand"><option value="">بدون تحديد</option></select>
+<label>رابط الصورة</label><input id="p_img" type="url" placeholder="https://...">
+<label>الوصف</label><textarea id="p_desc" rows="3"></textarea>
+<button id="addProduct">حفظ المنتج</button><div class="msg" id="p_msg"></div></section>
+<section class="panel"><h2 style="font-size:18px;margin:0">إضافة متجر</h2><label>اسم المتجر *</label><input id="s_name"><label>الموقع الرسمي</label><input id="s_web" type="url" placeholder="https://..."><button id="addStore">حفظ المتجر</button><div class="msg" id="s_msg"></div></section>
+<section class="panel"><h2 style="font-size:18px;margin:0">إضافة عرض سعر موثوق</h2><p class="muted">أدخل السعر المنشور فعليًا ورابط صفحة المنتج في المتجر.</p>
+<label>المنتج</label><select id="o_product"></select><label>المتجر</label><select id="o_store"></select><label>السعر بالريال السعودي</label><input id="o_price" type="number" min="0.01" step="0.01"><label>رابط المنتج المباشر (HTTPS)</label><input id="o_url" type="url" placeholder="https://..."><button id="addOffer">حفظ العرض</button><div class="msg" id="o_msg"></div></section>
+</section></main>
+<script>
+const API="https://qarnly-api-v2.8ngrh2dw6b.workers.dev";
+let adminToken="";
+const el=id=>document.getElementById(id);
+async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:{"Content-Type":"application/json","Authorization":"Bearer "+adminToken,...(opts.headers||{})}});const d=await r.json();if(!r.ok)throw new Error(d.error||"حدث خطأ");return d}
+async function loadLists(){const [cats,brands,products,stores,summary]=await Promise.all([fetch(API+"/api/categories").then(r=>r.json()),fetch(API+"/api/brands").then(r=>r.json()),fetch(API+"/api/products?limit=50&sort=newest").then(r=>r.json()),fetch(API+"/api/stores").then(r=>r.json()),api("/api/admin/summary")]);el("p_cat").innerHTML=(cats.results||[]).map(x=>'<option value="'+x.id+'">'+x.name_ar+'</option>').join("");el("p_brand").innerHTML='<option value="">بدون تحديد</option>'+(brands.results||[]).map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join("");el("o_product").innerHTML=(products.results||[]).map(x=>'<option value="'+x.id+'">'+x.name_ar+'</option>').join("");el("o_store").innerHTML=(stores.results||[]).map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join("");el("pc").textContent=summary.products;el("sc").textContent=summary.stores;el("oc").textContent=summary.offers}
+async function login(){adminToken=el("token").value.trim();try{await loadLists();sessionStorage.setItem("qarnly_admin_token",adminToken);el("login").classList.add("hidden");el("dashboard").classList.remove("hidden")}catch(e){el("loginMsg").textContent=e.message;adminToken=""}}
+el("loginBtn").onclick=login;
+el("logout").onclick=()=>{sessionStorage.removeItem("qarnly_admin_token");adminToken="";el("dashboard").classList.add("hidden");el("login").classList.remove("hidden");el("token").value=""};
+el("addProduct").onclick=async()=>{try{const d=await api("/api/admin/products",{method:"POST",body:JSON.stringify({name_ar:el("p_ar").value,name_en:el("p_en").value,model:el("p_model").value,category_id:Number(el("p_cat").value),brand_id:el("p_brand").value?Number(el("p_brand").value):null,image_url:el("p_img").value,description:el("p_desc").value})});el("p_msg").textContent="تم حفظ المنتج رقم "+d.id;await loadLists()}catch(e){el("p_msg").textContent=e.message}};
+el("addStore").onclick=async()=>{try{const d=await api("/api/admin/stores",{method:"POST",body:JSON.stringify({name:el("s_name").value,website:el("s_web").value})});el("s_msg").textContent="تم حفظ المتجر رقم "+d.id;await loadLists()}catch(e){el("s_msg").textContent=e.message}};
+el("addOffer").onclick=async()=>{try{const d=await api("/api/admin/offers",{method:"POST",body:JSON.stringify({product_id:Number(el("o_product").value),store_id:Number(el("o_store").value),price:Number(el("o_price").value),product_url:el("o_url").value})});el("o_msg").textContent="تم حفظ العرض رقم "+d.id;await loadLists()}catch(e){el("o_msg").textContent=e.message}};
+const saved=sessionStorage.getItem("qarnly_admin_token");if(saved){adminToken=saved;loadLists().then(()=>{el("login").classList.add("hidden");el("dashboard").classList.remove("hidden")}).catch(()=>{sessionStorage.removeItem("qarnly_admin_token");adminToken=""})}
+</script></body></html>
