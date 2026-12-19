@@ -73,12 +73,12 @@ el("csvTemplate").onclick=()=>{
 el("csvFile").onchange=async()=>{
  csvRows=[];el("csvMsg").textContent="";
  const file=el("csvFile").files[0];if(!file)return;
- try{csvRows=parseCSV(await file.text());el("csvInfo").textContent="تم قراءة "+csvRows.length+" صف. تأكد من أرقام الأقسام والماركات قبل الاستيراد.";if(csvRows.length>500)el("csvMsg").textContent="الملف أكبر من 100 صف. قسّمه إلى ملفات أصغر."}
+ try{csvRows=parseCSV(await file.text());el("csvInfo").textContent="تم قراءة "+csvRows.length+" صف. تأكد من أرقام الأقسام والماركات قبل الاستيراد.";if(csvRows.length>500)el("csvMsg").textContent="الملف أكبر من 500 صف. قسّمه إلى ملفات أصغر."}
  catch(e){el("csvMsg").textContent=e.message}
 };
 el("importCsv").onclick=async()=>{
  if(!csvRows.length){el("csvMsg").textContent="اختار ملف CSV صحيح أولًا.";return}
- if(csvRows.length>100){el("csvMsg").textContent="الحد الأقصى 500 صف في الملف الواحد.";return}
+ if(csvRows.length>500){el("csvMsg").textContent="الحد الأقصى 500 صف في الملف الواحد.";return}
  const required=["name_ar","category_name_ar"];
  const missing=required.filter(k=>!Object.prototype.hasOwnProperty.call(csvRows[0],k));
  if(missing.length){el("csvMsg").textContent="أعمدة ناقصة: "+missing.join(", ");return}
