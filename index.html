@@ -1,61 +1,39 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a43">
-<title>قارنلي | قارن الأسعار بذكاء</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><title>قارنلي | قارن الأسعار بذكاء</title>
 <style>
-:root{--navy:#102a43;--blue:#1769aa;--mint:#dff7ef;--bg:#f4f7fb;--muted:#62758a;--line:#e4eaf1}
+:root{--navy:#102a43;--blue:#1769aa;--bg:#f4f7fb;--muted:#62758a;--line:#e4eaf1}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:#142536}
-header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
-.wrap{max-width:900px;margin:auto;padding:0 16px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.tag{font-size:12px;background:#ffffff20;padding:7px 10px;border-radius:20px}
+header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}.wrap{max-width:900px;margin:auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:900}.tag{font-size:12px;background:#ffffff20;padding:7px 10px;border-radius:20px}
 h1{font-size:23px;line-height:1.45;margin:24px 0 6px}header p{margin:0;color:#d8e9f7;font-size:14px}
-.search{display:flex;gap:8px;margin-top:18px}.search input{min-width:0;flex:1;padding:14px;border:0;border-radius:12px;font-size:15px;outline:none}.search button,.primary{border:0;border-radius:12px;background:#b7f0d8;color:#123c36;font-weight:800;padding:0 18px;cursor:pointer}
+.search{display:flex;gap:8px;margin-top:18px}.search input{min-width:0;flex:1;padding:14px;border:0;border-radius:12px;font-size:15px;outline:none}.search button{border:0;border-radius:12px;background:#b7f0d8;color:#123c36;font-weight:800;padding:0 18px}
 main{padding:20px 0 40px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}.section-head h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted)}
 .chips{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;color:#42566b;padding:9px 14px;border-radius:22px;font-size:13px;cursor:pointer}.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 12px #17324d08}.pic{height:112px;border-radius:12px;background:linear-gradient(135deg,#eef4fa,#e1edf7);display:grid;place-items:center;font-size:42px;margin-bottom:10px}.name{font-size:14px;font-weight:800;line-height:1.5;min-height:42px}.meta{font-size:11px;color:var(--muted);margin:4px 0 10px}.price{font-size:19px;font-weight:900;color:#0b7658}.old{font-size:11px;color:#8795a4;text-decoration:line-through;margin-right:5px}.stores{font-size:11px;color:#53677b;margin:6px 0 10px}.actions{display:flex;gap:7px}.actions button{flex:1;padding:9px 7px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:700;font-size:12px;cursor:pointer}.actions .compare{background:var(--navy);color:white;border-color:var(--navy)}
-.notice{background:#fff8e7;border:1px solid #f4e2b6;color:#755719;border-radius:12px;padding:12px;font-size:12px;line-height:1.7;margin:16px 0}.empty{display:none;text-align:center;color:var(--muted);padding:28px}
-footer{text-align:center;color:#8291a1;font-size:11px;padding:20px}
-.modal{display:none;position:fixed;inset:0;background:#07182799;z-index:5;padding:18px;align-items:center;justify-content:center}.dialog{background:white;border-radius:18px;padding:18px;width:min(100%,480px);max-height:85vh;overflow:auto}.dialog h3{margin:0 0 12px}.close{float:left;border:0;background:#eef2f6;border-radius:9px;padding:7px 10px;cursor:pointer}.offer{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.offer b{color:#087653}.disclaimer{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 12px #17324d08}.pic{height:112px;border-radius:12px;background:linear-gradient(135deg,#eef4fa,#e1edf7);display:grid;place-items:center;overflow:hidden;margin-bottom:10px}.pic img{width:100%;height:100%;object-fit:contain}.name{font-size:14px;font-weight:800;line-height:1.5;min-height:42px}.meta{font-size:11px;color:var(--muted);margin:4px 0 10px}.price{font-size:19px;font-weight:900;color:#0b7658}.stores{font-size:11px;color:#53677b;margin:6px 0 10px}.actions button{width:100%;padding:9px 7px;border:1px solid var(--navy);border-radius:10px;background:var(--navy);color:white;font-weight:700;font-size:12px}
+.notice{background:#fff8e7;border:1px solid #f4e2b6;color:#755719;border-radius:12px;padding:12px;font-size:12px;line-height:1.7;margin:16px 0}.empty{display:none;text-align:center;color:var(--muted);padding:28px;background:white;border-radius:14px}.status{font-size:12px;color:var(--muted);padding:10px 0}
+footer{text-align:center;color:#8291a1;font-size:11px;padding:20px}.modal{display:none;position:fixed;inset:0;background:#07182799;z-index:5;padding:18px;align-items:center;justify-content:center}.dialog{background:white;border-radius:18px;padding:18px;width:min(100%,480px);max-height:85vh;overflow:auto}.dialog h3{margin:0 0 12px}.close{float:left;border:0;background:#eef2f6;border-radius:9px;padding:7px 10px}.offer{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.offer b{color:#087653}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pic{height:145px}}
-</style>
-</head>
+</style></head>
 <body>
-<header><div class="wrap">
- <div class="top"><div class="brand">قارنلي <span style="color:#b7f0d8">QARNLY</span></div><div class="tag">نسخة تجريبية 01</div></div>
- <h1>قبل ما تشتري…<br>قارن السعر الأول.</h1>
- <p>ابحث عن منتجك وشوف مقارنة الأسعار في مكان واحد.</p>
- <div class="search"><input id="search" placeholder="ابحث عن جوال، عطر، سماعة..." aria-label="ابحث عن منتج"><button onclick="render()">بحث</button></div>
-</div></header>
-<main class="wrap">
- <div class="section-head"><h2>تصفح الأقسام</h2><span class="hint">السوق السعودي 🇸🇦</span></div>
- <div class="chips" id="chips">
-  <button class="chip active" data-cat="الكل">الكل</button><button class="chip" data-cat="جوالات">جوالات</button><button class="chip" data-cat="إلكترونيات">إلكترونيات</button><button class="chip" data-cat="عطور">عطور</button><button class="chip" data-cat="أجهزة منزلية">أجهزة منزلية</button>
- </div>
- <div class="section-head"><h2 id="heading">منتجات مقترحة</h2><span class="hint" id="count"></span></div>
- <div class="grid" id="products"></div><div class="empty" id="empty">ما لقينا منتجات مطابقة. جرّب كلمة تانية.</div>
- <div class="notice"><b>تنبيه:</b> دي بيانات وأسعار توضيحية لا تمثل عروضًا حقيقية أو أسعارًا مباشرة من المتاجر. قبل إطلاق قارنلي هنضيف مصادر أسعار موثوقة وروابط شراء معتمدة.</div>
-</main>
-<footer>قارنلي © 2026 — نساعدك تختار السعر الأنسب</footer>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">إغلاق</button><h3 id="modalTitle">مقارنة الأسعار</h3><div id="offers"></div><p class="disclaimer">الأسعار المعروضة تجريبية لأغراض تصميم النموذج فقط. لا تضغط على أنها عروض شراء فعلية.</p></div></div>
+<header><div class="wrap"><div class="top"><div class="brand">قارنلي <span style="color:#b7f0d8">QARNLY</span></div><div class="tag">السوق السعودي 🇸🇦</div></div>
+<h1>قبل ما تشتري…<br>قارن السعر الأول.</h1><p>ابحث عن منتجك وشوف الأسعار المسجلة في قارنلي.</p>
+<div class="search"><input id="search" placeholder="ابحث عن جوال، عطر، سماعة..." aria-label="ابحث عن منتج"><button id="searchBtn">بحث</button></div></div></header>
+<main class="wrap"><div class="section-head"><h2>تصفح الأقسام</h2><span class="hint">اختار القسم</span></div><div class="chips" id="chips"><button class="chip active" data-id="">الكل</button></div>
+<div class="section-head"><h2 id="heading">المنتجات</h2><span class="hint" id="count"></span></div><div class="status" id="status">جاري تحميل المنتجات…</div><div class="grid" id="products"></div><div class="empty" id="empty">لا توجد منتجات مسجلة حاليًا. سنضيف المنتجات بعد إدخال بيانات موثوقة.</div>
+<div class="notice"><b>مهم:</b> الأسعار لا تظهر إلا إذا كانت مسجلة من متجر ومصدر موثوق، مع توضيح وقت آخر تحديث. الشراء يتم من المتجر نفسه.</div></main>
+<footer>قارنلي © 2026 — قارن بوضوح، واختار بثقة</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">إغلاق</button><h3 id="modalTitle">عروض المنتج</h3><div id="offers"></div></div></div>
 <script>
-const items=[
-{id:1,name:"iPhone 17 Pro Max 256GB",cat:"جوالات",icon:"📱",price:5199,stores:[["متجر ألف",5199],["متجر باء",5299],["متجر جيم",5399]]},
-{id:2,name:"Samsung Galaxy S25 256GB",cat:"جوالات",icon:"📱",price:2899,stores:[["متجر ألف",2899],["متجر باء",2999],["متجر جيم",3099]]},
-{id:3,name:"سماعات Sony لاسلكية",cat:"إلكترونيات",icon:"🎧",price:699,stores:[["متجر ألف",699],["متجر باء",749],["متجر جيم",779]]},
-{id:4,name:"ساعة ذكية رياضية",cat:"إلكترونيات",icon:"⌚",price:349,stores:[["متجر ألف",349],["متجر باء",379],["متجر جيم",399]]},
-{id:5,name:"عطر شرقي 100 مل",cat:"عطور",icon:"🧴",price:189,stores:[["متجر ألف",189],["متجر باء",205],["متجر جيم",219]]},
-{id:6,name:"مكنسة كهربائية منزلية",cat:"أجهزة منزلية",icon:"🧹",price:599,stores:[["متجر ألف",599],["متجر باء",629],["متجر جيم",659]]}
-];
-let category="الكل";
-document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.cat;render()}));
-function money(n){return n.toLocaleString("en-US")+" ر.س"}
-function render(){const q=document.getElementById("search").value.trim().toLowerCase();const found=items.filter(x=>(category==="الكل"||x.cat===category)&&(x.name.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q)));document.getElementById("products").innerHTML=found.map(x=>`<article class="card"><div class="pic">${x.icon}</div><div class="name">${x.name}</div><div class="meta">${x.cat} · مقارنة تجريبية</div><div class="price">${money(x.price)}</div><div class="stores">${x.stores.length} متاجر للمقارنة</div><div class="actions"><button class="compare" onclick="showOffers(${x.id})">قارن الأسعار</button></div></article>`).join("");document.getElementById("empty").style.display=found.length?"none":"block";document.getElementById("count").textContent=found.length+" منتجات";document.getElementById("heading").textContent=q?"نتائج البحث":"منتجات مقترحة"}
-function showOffers(id){const x=items.find(p=>p.id===id);document.getElementById("modalTitle").textContent=x.name;document.getElementById("offers").innerHTML=[...x.stores].sort((a,b)=>a[1]-b[1]).map((s,i)=>`<div class="offer"><span>${s[0]} ${i===0?"⭐ أقل سعر":""}</span><b>${money(s[1])}</b></div>`).join("");document.getElementById("modal").style.display="flex"}
+const API="https://qarnly-api-v2.8ngrh2dw6b.workers.dev";
+let categoryId="",timer;
+const money=n=>n==null?"السعر غير متاح":Number(n).toLocaleString("en-US")+" ر.س";
+async function loadCategories(){try{const d=await fetch(API+"/api/categories").then(r=>r.json());const chips=document.getElementById("chips");(d.results||[]).forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c.name_ar;b.dataset.id=c.id;b.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");categoryId=c.id;loadProducts()};chips.appendChild(b)})}catch(e){document.getElementById("status").textContent="تعذر تحميل الأقسام حاليًا."}}
+async function loadProducts(){const q=document.getElementById("search").value.trim();const p=new URLSearchParams({limit:"50"});if(q)p.set("q",q);if(categoryId)p.set("category_id",categoryId);document.getElementById("status").textContent="جاري البحث…";try{const d=await fetch(API+"/api/products?"+p.toString()).then(r=>r.json());const list=d.results||[];document.getElementById("products").innerHTML=list.map(x=>'<article class="card"><div class="pic">'+(x.image_url?'<img src="'+safe(x.image_url)+'" alt="">':'<span>🛍️</span>')+'</div><div class="name">'+safe(x.name_ar||x.name_en||"منتج")+'</div><div class="meta">'+safe(x.category_name||"")+(x.brand_name?" · "+safe(x.brand_name):"")+'</div><div class="price">'+(x.min_price==null?"السعر غير متاح":money(x.min_price))+'</div><div class="stores">'+(x.offers_count||0)+' عروض مسجلة</div><div class="actions"><button onclick="showOffers('+Number(x.id)+')">شوف المتاجر والأسعار</button></div></article>').join("");document.getElementById("count").textContent=list.length+" منتج";document.getElementById("empty").style.display=list.length?"none":"block";document.getElementById("status").textContent=list.length?"نتائج من قاعدة بيانات قارنلي":"قاعدة البيانات متصلة، لكن لا توجد منتجات مسجلة تطابق البحث."}catch(e){document.getElementById("status").textContent="تعذر الاتصال بخدمة المنتجات. حاول مرة أخرى.";document.getElementById("empty").style.display="block"}}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function showOffers(id){document.getElementById("modal").style.display="flex";document.getElementById("offers").textContent="جاري تحميل العروض…";try{const d=await fetch(API+"/api/products/"+id).then(r=>r.json());document.getElementById("modalTitle").textContent=d.product?.name_ar||"عروض المنتج";const offers=d.offers||[];document.getElementById("offers").innerHTML=offers.length?offers.map(o=>'<div class="offer"><span>'+safe(o.store_name||"متجر")+'<small style="display:block;color:#788"> آخر تحديث: '+safe(o.updated_at||"غير محدد")+'</small></span><b>'+money(o.price)+'<br>'+(o.product_url?'<a href="'+safe(o.product_url)+'" target="_blank" rel="noopener">زيارة المتجر</a>':"")+'</b></div>').join(""):"لا توجد عروض مسجلة لهذا المنتج حتى الآن."}catch(e){document.getElementById("offers").textContent="تعذر تحميل العروض."}}
 function closeModal(){document.getElementById("modal").style.display="none"}
-document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")render()});
-render();
-</script>
-</body></html>
+document.getElementById("searchBtn").onclick=loadProducts;document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")loadProducts()});loadCategories().then(loadProducts);
+</script></body></html>
