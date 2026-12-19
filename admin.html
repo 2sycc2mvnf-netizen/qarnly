@@ -28,7 +28,7 @@
 <section class="panel"><h2 style="font-size:18px;margin:0">إضافة عرض سعر موثوق</h2><p class="muted">أدخل السعر المنشور فعليًا ورابط صفحة المنتج في المتجر.</p>
 <label>المنتج</label><select id="o_product"></select><label>المتجر</label><select id="o_store"></select><label>السعر بالريال السعودي</label><input id="o_price" type="number" min="0.01" step="0.01"><label>رابط المنتج المباشر (HTTPS)</label><input id="o_url" type="url" placeholder="https://..."><button id="addOffer">حفظ العرض</button><div class="msg" id="o_msg"></div></section>
 <section class="panel"><h2 style="font-size:18px;margin:0">استيراد المنتجات والأسعار بالجملة</h2>
-<p class="muted">ارفع ملف CSV واحد. كل صف يمثل منتجًا ومتجرًا وعرض سعر. الحد الأقصى 100 صف في الدفعة. لو المنتج موجود بالفعل، لن نكرر المنتج؛ وسيتم تحديث عرض المتجر نفسه.</p>
+<p class="muted">ارفع ملف CSV واحد. كل صف يمثل منتجًا ومتجرًا وعرض سعر. الحد الأقصى 500 صف في الدفعة. لو المنتج موجود بالفعل، لن نكرر المنتج؛ وسيتم تحديث عرض المتجر نفسه.</p>
 <button class="secondary" id="csvTemplate">تنزيل قالب CSV</button>
 <label for="csvFile">اختيار ملف CSV من الآيفون</label><input id="csvFile" type="file" accept=".csv,text/csv">
 <div class="muted" id="csvInfo">القالب يحتوي أعمدة المنتج والقسم والمتجر والسعر والرابط.</div>
@@ -48,7 +48,7 @@ el("addProduct").onclick=async()=>{try{const d=await api("/api/admin/products",{
 el("addStore").onclick=async()=>{try{const d=await api("/api/admin/stores",{method:"POST",body:JSON.stringify({name:el("s_name").value,website:el("s_web").value})});el("s_msg").textContent="تم حفظ المتجر رقم "+d.id;await loadLists()}catch(e){el("s_msg").textContent=e.message}};
 el("addOffer").onclick=async()=>{try{const d=await api("/api/admin/offers",{method:"POST",body:JSON.stringify({product_id:Number(el("o_product").value),store_id:Number(el("o_store").value),price:Number(el("o_price").value),product_url:el("o_url").value})});el("o_msg").textContent="تم حفظ العرض رقم "+d.id;await loadLists()}catch(e){el("o_msg").textContent=e.message}};
 
-// Bulk CSV import. Expected headers: name_ar,name_en,model,category_name_ar,brand_name,image_url,description,store_name,store_website,price,product_url
+// Bulk CSV import. Expected headers: name_ar,name_en,model,category_name_ar,brand_name,image_url,image_url_2,image_url_3,image_url_4,description,spec_color,spec_capacity,spec_size,spec_connectivity,spec_region,spec_processor,spec_memory,store_name,store_website,price,product_url
 function parseCSV(text){
  const rows=[];let row=[],cell="",quoted=false;
  for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];
@@ -66,19 +66,19 @@ function parseCSV(text){
 }
 let csvRows=[];
 el("csvTemplate").onclick=()=>{
- const sample="name_ar,name_en,model,category_name_ar,brand_name,image_url,description,store_name,store_website,price,product_url";
+ const sample="name_ar,name_en,model,category_name_ar,brand_name,image_url,image_url_2,image_url_3,image_url_4,description,spec_color,spec_capacity,spec_size,spec_connectivity,spec_region,spec_processor,spec_memory,store_name,store_website,price,product_url";
  const blob=new Blob(["\uFEFF"+sample],{type:"text/csv;charset=utf-8"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="qarnly-import-template.csv";a.click();URL.revokeObjectURL(a.href);
 };
 el("csvFile").onchange=async()=>{
  csvRows=[];el("csvMsg").textContent="";
  const file=el("csvFile").files[0];if(!file)return;
- try{csvRows=parseCSV(await file.text());el("csvInfo").textContent="تم قراءة "+csvRows.length+" صف. تأكد من أرقام الأقسام والماركات قبل الاستيراد.";if(csvRows.length>100)el("csvMsg").textContent="الملف أكبر من 100 صف. قسّمه إلى ملفات أصغر."}
+ try{csvRows=parseCSV(await file.text());el("csvInfo").textContent="تم قراءة "+csvRows.length+" صف. تأكد من أرقام الأقسام والماركات قبل الاستيراد.";if(csvRows.length>500)el("csvMsg").textContent="الملف أكبر من 100 صف. قسّمه إلى ملفات أصغر."}
  catch(e){el("csvMsg").textContent=e.message}
 };
 el("importCsv").onclick=async()=>{
  if(!csvRows.length){el("csvMsg").textContent="اختار ملف CSV صحيح أولًا.";return}
- if(csvRows.length>100){el("csvMsg").textContent="الحد الأقصى 100 صف في الملف الواحد.";return}
+ if(csvRows.length>100){el("csvMsg").textContent="الحد الأقصى 500 صف في الملف الواحد.";return}
  const required=["name_ar","category_name_ar"];
  const missing=required.filter(k=>!Object.prototype.hasOwnProperty.call(csvRows[0],k));
  if(missing.length){el("csvMsg").textContent="أعمدة ناقصة: "+missing.join(", ");return}
