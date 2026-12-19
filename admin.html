@@ -86,7 +86,7 @@ el("importCsv").onclick=async()=>{
  try{
   const result=await api("/api/admin/import",{method:"POST",body:JSON.stringify({rows:csvRows})});
   await loadLists();
-  el("csvMsg").textContent="تمت العملية. منتجات جديدة: "+result.products_added+"، متاجر جديدة: "+result.stores_added+"، عروض جديدة: "+result.offers_added+"، عروض تم تحديثها: "+result.offers_updated+"، أخطاء: "+result.errors.length+(result.errors.length?" — "+result.errors.slice(0,5).map(x=>"صف "+x.row+": "+x.error).join(" | "):"");
+  el("csvMsg").textContent="تمت العملية. صور تم تحديثها: "+(result.images_updated??"غير متاح")+"، منتجات جديدة: "+result.products_added+"، متاجر جديدة: "+result.stores_added+"، عروض جديدة: "+result.offers_added+"، عروض تم تحديثها: "+result.offers_updated+"، أخطاء: "+result.errors.length+(result.errors.length?" — "+result.errors.slice(0,5).map(x=>"صف "+x.row+": "+x.error).join(" | "):"");
  }catch(e){el("csvMsg").textContent="تعذر الاستيراد: "+e.message}
  finally{el("importCsv").disabled=false}
 };
