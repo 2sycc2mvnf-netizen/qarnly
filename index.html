@@ -100,7 +100,7 @@ laptop:'<rect x="14" y="16" width="36" height="24" rx="3"/><path d="M7 46h50l-4 
 watch:'<rect x="21" y="18" width="22" height="28" rx="8"/><path d="M26 18l2-8h8l2 8M26 46l2 8h8l2-8M32 27v6l4 2"/>',
 audio:'<path d="M12 38v-6a20 20 0 0140 0v6"/><rect x="9" y="36" width="9" height="15" rx="3"/><rect x="46" y="36" width="9" height="15" rx="3"/>',
 box:'<path d="M32 9l20 10v25L32 55 12 44V19zM12 19l20 10 20-10M32 29v26"/>'};
-const typ=x=>{const t=[x.category_name,x.name_ar,x.name_en].join(" ");return/آيفون|جوال|هاتف|iphone|phone|galaxy/i.test(t)?"phone":/آيباد|لوح|ipad|tablet/i.test(t)?"tablet":/ساع|watch/i.test(t)?"watch":/سماع|airpods|headphone|buds/i.test(t)?"audio":/ماك|لاب|كمبيوتر|mac|laptop/i.test(t)?"laptop":"box"};
+const typ=x=>{const t=[x.category_name,x.name_ar,x.name_en].join(" ");return/آيباد|لوح|ipad|tablet|galaxy tab/i.test(t)?"tablet":/ساع|watch/i.test(t)?"watch":/سماع|airpods|headphone|buds|بودز/i.test(t)?"audio":/ماك|لاب|كمبيوتر|mac|laptop/i.test(t)?"laptop":/آيفون|جوال|هاتف|iphone|phone|galaxy/i.test(t)?"phone":"box"};
 const j=u=>fetch(API+u).then(r=>{if(!r.ok)throw 0;return r.json()});
 const AFF={"iphone-18-pro-max":[{s:"نون",u:"https://s.noon.com/zpUw9fSI8Y4"}]};
 const NOON={mac:"https://s.noon.com/kVN098ysOts",iphone:"https://s.noon.com/YzgrZNCC_RY",ipad:"https://s.noon.com/2j2UPqx7Bpw",watch:"https://s.noon.com/I2VzPuokhl0",airpods:"https://s.noon.com/OtevF6_rAcI"};
