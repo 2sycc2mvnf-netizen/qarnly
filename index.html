@@ -39,21 +39,21 @@ h2{font-size:19px;margin:0}
 select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:13px;color:#3a4f64;max-width:100%}
 #count{font-size:13px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card{transition:transform .15s,box-shadow .15s;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .art{position:relative;height:128px;display:grid;place-items:center;color:#fff}
 .art svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .art b{position:absolute;top:9px;inset-inline-start:10px;font-size:11px;font-weight:700;background:#ffffff30;padding:2px 9px;border-radius:12px}
 [data-t=phone]{background:linear-gradient(145deg,#1d4f91,#2a8fc9)}[data-t=laptop]{background:linear-gradient(145deg,#2b3a67,#5b6fb0)}
 [data-t=watch]{background:linear-gradient(145deg,#0f6b5c,#27a889)}[data-t=audio]{background:linear-gradient(145deg,#b04a3b,#e08a5a)}
-[data-t=tablet]{background:linear-gradient(145deg,#6a4c93,#a07cc5)}[data-t=box]{background:linear-gradient(145deg,#3e5368,#6f879d)}
+[data-t=tag]{background:linear-gradient(145deg,#8a6a1f,#d9a93b)}[data-t=power]{background:linear-gradient(145deg,#1f6f4a,#46b57c)}[data-t=desk]{background:linear-gradient(145deg,#394156,#7a869f)}[data-t=buds]{background:linear-gradient(145deg,#a03d62,#dd7a9a)}[data-t=tablet]{background:linear-gradient(145deg,#6a4c93,#a07cc5)}[data-t=box]{background:linear-gradient(145deg,#3e5368,#6f879d)}
 .bd{padding:12px;display:flex;flex-direction:column;flex:1}
 .nm{font-size:15px;font-weight:700;line-height:1.5;min-height:46px}
 .ct{font-size:12px;color:var(--mut);margin:2px 0 8px}
 .pr{margin-top:auto}.pr small{display:block;font-size:11px;color:var(--mut)}.pr strong{font-size:21px;font-weight:800;color:var(--green)}.pr strong i{font-style:normal;font-size:13px;font-weight:500;margin-inline-start:4px}
 .np{font-size:13px;color:var(--mut);background:#eef2f6;padding:6px 10px;border-radius:8px;display:inline-block}
 .of{font-size:12px;color:var(--mut);margin:6px 0 10px}
-.go{width:100%;border:0;background:var(--ink);color:#fff;font-weight:700;padding:10px;border-radius:10px;font-size:13px}
+.card:active{transform:scale(.985)}.go{width:100%;border:0;background:var(--ink);color:#fff;font-weight:700;padding:10px;border-radius:10px;font-size:13px}
 .sk{height:300px;border-radius:var(--r);background:linear-gradient(100deg,#e9eef3 30%,#f6f9fb 50%,#e9eef3 70%) 0 0/200% 100%;animation:sh 1.3s infinite}
 @keyframes sh{to{background-position:-200% 0}}
 .msg{text-align:center;color:var(--mut);padding:36px 16px;background:#fff;border:1px dashed var(--line);border-radius:var(--r);grid-column:1/-1}
@@ -117,8 +117,12 @@ tablet:'<rect x="9" y="14" width="46" height="36" rx="5"/><circle cx="50" cy="32
 laptop:'<rect x="14" y="16" width="36" height="24" rx="3"/><path d="M7 46h50l-4 5H11z"/>',
 watch:'<rect x="21" y="18" width="22" height="28" rx="8"/><path d="M26 18l2-8h8l2 8M26 46l2 8h8l2-8M32 27v6l4 2"/>',
 audio:'<path d="M12 38v-6a20 20 0 0140 0v6"/><rect x="9" y="36" width="9" height="15" rx="3"/><rect x="46" y="36" width="9" height="15" rx="3"/>',
-box:'<path d="M32 9l20 10v25L32 55 12 44V19zM12 19l20 10 20-10M32 29v26"/>'};
-const typ=x=>{const t=[x.category_name,x.name_ar,x.name_en].join(" ");return/آيباد|لوح|ipad|tablet|galaxy tab/i.test(t)?"tablet":/ساع|watch/i.test(t)?"watch":/سماع|airpods|headphone|buds|بودز/i.test(t)?"audio":/ماك|لاب|كمبيوتر|mac|laptop/i.test(t)?"laptop":/آيفون|جوال|هاتف|iphone|phone|galaxy/i.test(t)?"phone":"box"};
+box:'<path d="M32 9l20 10v25L32 55 12 44V19zM12 19l20 10 20-10M32 29v26"/>',
+tag:'<circle cx="32" cy="32" r="21"/><circle cx="32" cy="32" r="7"/><path d="M32 11v6"/>',
+power:'<rect x="19" y="8" width="26" height="48" rx="6"/><path d="M33 20l-6 11h8l-6 11"/>',
+desk:'<rect x="12" y="24" width="40" height="14" rx="4"/><path d="M12 31h40M20 46h24"/>',
+buds:'<path d="M22 14a7 7 0 00-7 7v6a7 7 0 007 7v14a3 3 0 006 0V21a7 7 0 00-6-7zM42 14a7 7 0 017 7v6a7 7 0 01-7 7v14a3 3 0 01-6 0V21a7 7 0 016-7z"/>'};
+const typ=x=>{const t=[x.category_name,x.name_ar,x.name_en].join(" ");return/ايرتاغ|آيرتاغ|airtag/i.test(t)?"tag":/باور بانك|power ?bank/i.test(t)?"power":/ماك ميني|ماك ستوديو|آي ?ماك|mac mini|mac studio|imac/i.test(t)?"desk":/آيباد|لوح|ipad|tablet|galaxy tab/i.test(t)?"tablet":/ساعة|ساعات|watch/i.test(t)?"watch":/ايربودز|airpods|buds|بودز|wf-|earbuds/i.test(t)?"buds":/سماع|headphone|headset/i.test(t)?"audio":/ماك|لاب|كمبيوتر|mac|laptop/i.test(t)?"laptop":/آيفون|جوال|هاتف|iphone|phone|galaxy/i.test(t)?"phone":"box"};
 const j=u=>fetch(API+u).then(r=>{if(!r.ok)throw 0;return r.json()});
 const AFF={"iphone-18-pro-max":[{s:"نون",u:"https://s.noon.com/zpUw9fSI8Y4"}]};
 const NOON={mac:"https://s.noon.com/kVN098ysOts",iphone:"https://s.noon.com/YzgrZNCC_RY",ipad:"https://s.noon.com/2j2UPqx7Bpw",watch:"https://s.noon.com/I2VzPuokhl0",airpods:"https://s.noon.com/OtevF6_rAcI",sphone:"https://s.noon.com/575G6a1__q8",swatch:"https://s.noon.com/n3RPTwWRfRc",stab:"https://s.noon.com/cRYLRFCNc6E",sbuds:"https://s.noon.com/UT62mrnIhQ0"};
