@@ -56,7 +56,7 @@ select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9
 .msg b{display:block;color:#14263a;font-size:16px;margin-bottom:4px}
 .msg button{margin-top:12px;border:0;background:var(--ink);color:#fff;padding:9px 18px;border-radius:10px}
 .note{margin-top:26px;font-size:12.5px;color:#4f6174;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;line-height:1.9}
-footer{text-align:center;color:#7d8da0;font-size:12px;padding:6px 16px 28px}
+footer{text-align:center;color:#7d8da0;font-size:12px;padding:6px 16px 28px}footer a{color:#5d6f82;text-decoration:none;margin:0 4px}
 .m{display:none;position:fixed;inset:0;background:#06121e99;z-index:9;align-items:flex-end;justify-content:center}
 .sheet{background:#fff;width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
@@ -85,7 +85,7 @@ bdi{unicode-bidi:isolate}
 <div class="grid" id="g"></div>
 <div class="note"><b>كيف تعمل قارنلي؟</b> نعرض أسعارًا مسجّلة من المتاجر مع تاريخ آخر تحديث، والسعر النهائي يُحدَّد في المتجر وقت الشراء. بعض الروابط قد تكون روابط تسويق بالعمولة، وهذا لا يزيد السعر عليك.</div>
 </main>
-<footer>قارنلي © 2026</footer>
+<footer><a href="about.html">من نحن</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="contact.html">تواصل معنا</a><br>قارنلي © 2026</footer>
 <div class="m" id="m" onclick="if(event.target===this)cl()"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sh"><h3 id="mt"></h3><button class="x" onclick="cl()" aria-label="إغلاق">✕</button></div><div id="o"></div></div></div>
 <script>
 const API="https://qarnly-api-v2.8ngrh2dw6b.workers.dev",$=id=>document.getElementById(id);let cat="",tm;
