@@ -102,6 +102,7 @@ audio:'<path d="M12 38v-6a20 20 0 0140 0v6"/><rect x="9" y="36" width="9" height
 box:'<path d="M32 9l20 10v25L32 55 12 44V19zM12 19l20 10 20-10M32 29v26"/>'};
 const typ=x=>{const t=[x.category_name,x.name_ar,x.name_en].join(" ");return/آيفون|جوال|هاتف|iphone|phone|galaxy/i.test(t)?"phone":/آيباد|لوح|ipad|tablet/i.test(t)?"tablet":/ساع|watch/i.test(t)?"watch":/سماع|airpods|headphone|buds/i.test(t)?"audio":/ماك|لاب|كمبيوتر|mac|laptop/i.test(t)?"laptop":"box"};
 const j=u=>fetch(API+u).then(r=>{if(!r.ok)throw 0;return r.json()});
+const AFF={"iphone-18-pro-max":[{s:"نون",u:"https://s.noon.com/zpUw9fSI8Y4"}]};
 function sk(){$("g").innerHTML='<div class="sk"></div>'.repeat(6)}
 async function cats(){try{const d=await j("/api/categories");(d.results||[]).forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c.name_ar;b.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");cat=c.id;load()};$("chips").appendChild(b)})}catch(e){}}
 async function brands(){try{const d=await j("/api/brands");(d.results||[]).forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;$("br").appendChild(o)})}catch(e){}}
@@ -115,6 +116,7 @@ async function show(id){$("m").style.display="flex";document.body.style.overflow
 try{const d=await j("/api/products/"+id),p=d.product||{};$("mt").innerHTML=bidi(p.name_ar||p.name_en||"عروض المنتج");
 const of=(d.offers||[]).filter(o=>o.price!=null).sort((a,b)=>a.price-b.price),sp=d.specs||p.specs;
 let h=of.length?of.map((o,i)=>'<div class="of2"><div class="av">'+esc((o.store_name||"م").trim().charAt(0).toUpperCase())+'</div><div class="si"><b>'+esc(o.store_name||"متجر")+(i==0&&of.length>1?'<span class="best">أقل سعر</span>':'')+'</b><small>آخر تحديث: '+fd(o.updated_at)+'</small></div><div class="pp"><strong>'+num(o.price)+' ر.س</strong>'+(o.product_url?'<a class="v" href="'+esc(o.product_url)+'" target="_blank" rel="sponsored nofollow noopener">زيارة المتجر</a>':'')+'</div></div>').join(""):'<div class="msg" style="border:0"><b>لا توجد عروض مسجلة بعد</b>نعمل على إضافة أسعار هذا المنتج.</div>';
+const ex=AFF[p.model]||[];if(ex.length)h+='<h2 style="margin-top:18px;font-size:16px">متاجر أخرى</h2>'+ex.map(e=>'<div class="of2"><div class="av">'+esc(e.s.charAt(0))+'</div><div class="si"><b>'+esc(e.s)+'</b><small>تحقق من السعر الحالي في المتجر</small></div><div class="pp"><a class="v" href="'+esc(e.u)+'" target="_blank" rel="sponsored nofollow noopener">شوف السعر في '+esc(e.s)+'</a></div></div>').join("");
 if(Array.isArray(sp)&&sp.length)h+='<h2 style="margin-top:18px;font-size:16px">المواصفات</h2><table>'+sp.map(s=>'<tr><td>'+esc(s.spec_name)+'</td><td>'+bidi(s.spec_value)+'</td></tr>').join("")+'</table>';
 $("o").innerHTML=h}catch(e){$("o").innerHTML='<div class="msg" style="border:0"><b>تعذر تحميل العروض</b>حاول مرة أخرى بعد قليل.</div>'}}
 function cl(){$("m").style.display="none";document.body.style.overflow=""}
