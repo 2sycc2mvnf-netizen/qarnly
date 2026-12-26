@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Sitemap: https://qarnly.8ngrh2dw6b.workers.dev/sitemap.xml
+Sitemap: https://qarnly.net/sitemap.xml
