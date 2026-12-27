@@ -269,7 +269,7 @@ function rs(){$("q").value="";$("br").value="";cat="";document.querySelectorAll(
 async function show(id){$("m").style.display="flex";document.body.style.overflow="hidden";$("mt").textContent="";$("o").innerHTML='<div class="sk" style="height:140px"></div>';
 try{const d=await j("/api/products/"+id),p=d.product||{};$("mt").innerHTML=bidi(p.name_ar||p.name_en||"عروض المنتج");
 const of=(d.offers||[]).filter(o=>o.price!=null).sort((a,b)=>a.price-b.price),sp=d.specs||p.specs;
-const nf=noonFor(p)||[],nu=nf[0]?nf[0].u:null,isN=x=>/noon|نون/i.test(x||"");if(nu)of.forEach(o=>{if(isN(o.store_name))o.product_url=nu});
+const nf=noonFor(p)||[],nu=nf[0]?nf[0].u:"https://s.noon.com/WTuiGmpGkN4",isN=x=>/noon|نون/i.test(x||"");if(nu)of.forEach(o=>{if(isN(o.store_name))o.product_url=nu});
 let h=of.length?of.map((o,i)=>'<div class="of2"><div class="av">'+esc((o.store_name||"م").trim().charAt(0).toUpperCase())+'</div><div class="si"><b>'+esc(o.store_name||"متجر")+(i==0&&of.length>1?'<span class="best">أقل سعر</span>':'')+'</b><small>آخر تحديث: '+fd(o.updated_at)+'</small></div><div class="pp"><strong>'+num(o.price)+' ر.س</strong>'+(o.product_url?'<a class="v" href="'+esc(o.product_url)+'" target="_blank" rel="sponsored nofollow noopener">زيارة المتجر</a>':'')+'</div></div>').join(""):'<div class="msg" style="border:0"><b>لا توجد عروض مسجلة بعد</b>نعمل على إضافة أسعار هذا المنتج.</div>';
 if(of.length>1){const sv=of[of.length-1].price-of[0].price;if(sv>0)h='<div class="save">وفّر '+num(sv)+' ر.س باختيار أقل سعر</div>'+h}
 h+='<p class="pre">الأسعار تُحدَّث دوريًا، والسعر النهائي في المتجر.</p>';
