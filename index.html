@@ -84,7 +84,7 @@ bdi{unicode-bidi:isolate}
 .save{background:var(--mint);color:var(--green);font-weight:700;font-size:13px;border-radius:10px;padding:8px 12px;margin:6px 0 2px}
 .shr{display:inline-block;margin-top:14px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;width:100%;text-align:center}
 .pre{font-size:12px;color:var(--mut);margin:2px 0 0}
-</style></head>
+</style><style>#ib{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#0e2238;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);display:none;font-size:14px;line-height:1.7;direction:rtl}#ib b{color:#7ce3bd}#ib button{background:#7ce3bd;color:#0e2238;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;margin:8px 0 0 8px;cursor:pointer}#ib .x{background:transparent;color:#9fb6cc;font-weight:400}</style></head>
 <body>
 <header><div class="w"><div class="top"><div class="logo">قارنلي<i>QARNLY</i></div><div class="ksa">السوق السعودي</div></div>
 <h1>قارن الأسعار قبل ما تشتري</h1><p class="sub">أسعار الجوالات والأجهزة من المتاجر السعودية، مع تاريخ آخر تحديث لكل سعر.</p>
@@ -288,4 +288,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")cl()});
 $("sf").onsubmit=e=>{e.preventDefault();load()};$("q").oninput=()=>{clearTimeout(tm);tm=setTimeout(load,400)};$("so").onchange=$("br").onchange=load;
 cats();brands().then(load);
 {const u=new URLSearchParams(location.search);if(u.get('q'))$('q').value=u.get('q');if(/^\d+$/.test(u.get('p')||''))show(Number(u.get('p')))}
-</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script></body></html>
+</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script><div id="ib" role="dialog"><div id="it"></div><div id="ia"></div></div><script>(function(){var ib=document.getElementById("ib"),it=document.getElementById("it"),ia=document.getElementById("ia"),dp=null;function ok(){try{return localStorage.getItem("ibx")}catch(e){return null}}function no(){try{localStorage.setItem("ibx","1")}catch(e){}ib.style.display="none"}
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches||ok())return;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function show(t,b){it.innerHTML=t;ia.innerHTML=b;ib.style.display="block";var x=document.createElement("button");x.className="x";x.textContent="لاحقًا";x.onclick=no;ia.appendChild(x)}
+if(ios){setTimeout(function(){show("ثبّت <b>قارنلي</b> على جوالك: اضغط زر المشاركة <b>⬆︎</b> في Safari ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>.","")},4000)}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;setTimeout(function(){show("ثبّت <b>قارنلي</b> كتطبيق على جوالك.","<button id=\"ii\">تثبيت</button>");document.getElementById("ii").onclick=function(){dp.prompt();no()}},4000)})})()</script></body></html>
