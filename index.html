@@ -251,7 +251,7 @@ const AFF={"karcher-wd3":[{s:"نون",u:"https://s.noon.com/oaQbGRSr2xs"}],"karc
 "bosch-masonry-5":[{s:"نون",u:"https://s.noon.com/NjDog9E-qNA"}],
 };
 const NOON={mac:"https://s.noon.com/kVN098ysOts",iphone:"https://s.noon.com/YzgrZNCC_RY",ipad:"https://s.noon.com/2j2UPqx7Bpw",watch:"https://s.noon.com/I2VzPuokhl0",airpods:"https://s.noon.com/OtevF6_rAcI",sphone:"https://s.noon.com/575G6a1__q8",swatch:"https://s.noon.com/n3RPTwWRfRc",stab:"https://s.noon.com/cRYLRFCNc6E",sbuds:"https://s.noon.com/UT62mrnIhQ0"};
-const BRN={bd:"",dw:"",pa:"",ph:""};
+const BRN={bd:"https://s.noon.com/aZAHh05rGDY",dw:"https://s.noon.com/zUF-2kZRe18",pa:"https://s.noon.com/aqMqDXt2P6Y",ph:"https://s.noon.com/yQLeJwD-CD4"};
 function noonFor(p){if(AFF[p.model])return AFF[p.model];const t=((p.model||"")+" "+(p.name_en||"")+" "+(p.name_ar||"")).toLowerCase();let k=null;
 {const bk=/black\+?decker|black-decker|blackdecker|بلاك/.test(t)?"bd":/dewalt|ديوالت/.test(t)?"dw":/philips|فيليبس/.test(t)?(/air\s?fryer|airfryer|قلاية|na[1-4]\d\d/.test(t)?"pa":"ph"):null;if(bk)return BRN[bk]?[{s:"نون",u:BRN[bk]}]:[]}
 if(/samsung|galaxy|سامسونج|جالاكسي/.test(t)){const sk=/buds|بودز/.test(t)?"sbuds":/watch|ووتش|ساعة/.test(t)?"swatch":/tab|تاب/.test(t)?"stab":"sphone";return[{s:"نون",u:NOON[sk]}]}
